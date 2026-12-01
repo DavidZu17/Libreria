@@ -86,4 +86,17 @@ class BookServiceTest {
         then(bookRepositoryPort).should().listAll();
 
     }
+
+    @Test
+    void deberiaDevolverVacioSiLaBDEstaVacia(){
+        //given
+        List<Book> lista = List.of();
+        given(bookRepositoryPort.listAll()).willReturn(lista);
+        //when
+        List<Book> resultado = bookService.listAll();
+        //then
+        assertThat(resultado).hasSize(0);
+
+
+    }
 }
