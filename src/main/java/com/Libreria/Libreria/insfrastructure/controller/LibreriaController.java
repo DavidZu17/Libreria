@@ -1,15 +1,9 @@
     package com.Libreria.Libreria.insfrastructure.controller;
 
-    import com.Libreria.Libreria.aplication.port.in.CreateBookUseCase;
-    import com.Libreria.Libreria.aplication.port.in.CreateUserUseCase;
-    import com.Libreria.Libreria.aplication.port.in.ListBookUseCase;
-    import com.Libreria.Libreria.aplication.port.in.ListUserUseCase;
+    import com.Libreria.Libreria.aplication.port.in.*;
     import com.Libreria.Libreria.domain.model.Book;
     import com.Libreria.Libreria.domain.model.User;
-    import com.Libreria.Libreria.insfrastructure.controller.dto.BookRequest;
-    import com.Libreria.Libreria.insfrastructure.controller.dto.BookResponse;
-    import com.Libreria.Libreria.insfrastructure.controller.dto.UserRequest;
-    import com.Libreria.Libreria.insfrastructure.controller.dto.UserResponse;
+    import com.Libreria.Libreria.insfrastructure.controller.dto.*;
     import com.Libreria.Libreria.insfrastructure.persistence.UserEntity;
     import jakarta.validation.Valid;
     import lombok.RequiredArgsConstructor;
@@ -30,6 +24,7 @@
         private final ListBookUseCase listBookUseCase;
         private final CreateUserUseCase createUserUseCase;
         private final ListUserUseCase listUserUseCase;
+        private final CalificarLibroUseCase calificarLibroUseCase;
 
 
         @PostMapping("/book")
@@ -79,6 +74,14 @@
             return ResponseEntity.status(HttpStatus.OK).body(listUserResponse);
         }
 
+        @PostMapping("/user/calificar")
+        public ResponseEntity<CalificarResponse>  calificarUser(@Valid @RequestBody CalificarRequest calificarRequest) {
+           Boolean registroCalificacion =  calificarLibroUseCase.calificarLibro( calificarRequest.getIdUsuario(),calificarRequest.getIdBook(), calificarRequest.getCalificacion());
 
+           if (!registroCalificacion)
+               return ResponseEntity.badRequest().body(CalificarResponse.builder().mensajeCalificacion("No Se pudo hacer el registro de la calificacion al libro").build());
+
+            return ResponseEntity.status(HttpStatus.CREATED).body(CalificarResponse.builder().mensajeCalificacion("Se registro correctamente la calificacion").build());
+        }
 
     }

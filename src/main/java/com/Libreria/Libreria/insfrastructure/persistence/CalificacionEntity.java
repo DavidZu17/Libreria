@@ -21,7 +21,7 @@ public class CalificacionEntity {
     private Long id;
 
     @Min(1)@Max(5)
-    private Integer puntuacion;
+    private Integer calificacion;
 
     @ManyToOne(fetch = FetchType.LAZY  )
     @JoinColumn( name = "id_usuario")
