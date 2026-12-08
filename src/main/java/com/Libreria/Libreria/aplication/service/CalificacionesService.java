@@ -23,8 +23,6 @@ public class CalificacionesService implements CalificationBookUseCase {
     @Override
     public Boolean calificarLibro(Long usuario, Long libro , Integer calificacion) {
 
-        // if( usuario == null || libro == null || calificacion == null ) return false;
-
         Optional<Book> libroBuscado = getBookByIdUseCase.getBookById(libro);
         Optional<User> usuarioBuscado = getUserByIdUseCase.getUserByIdUseCase( usuario );
 
