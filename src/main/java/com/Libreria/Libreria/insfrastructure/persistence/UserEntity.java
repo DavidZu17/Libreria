@@ -6,7 +6,7 @@ import lombok.*;
 import java.util.List;
 
 @Entity
-@Table( name = "usuario" )
+@Table( name = "app_user" )
 @Builder
 @Getter
 @Setter

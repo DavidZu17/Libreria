@@ -14,7 +14,6 @@ import java.util.Optional;
 public class JpaUserRepositoryAdapter implements UserRepositoryPort {
 
     private final SpringDataUserRepository springDataUserRepository;
-    private final SpringDataCalificacionLibroRepository springDataCalificacionLibroRepository;
     private final SpringDataBookRepository springDataBookRepository;
     private final UserPersistenceMapper mapperUser;
 
@@ -41,28 +40,10 @@ public class JpaUserRepositoryAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public Boolean calificarLibro(Long usuario, Long libro , Integer calificacion) {
-        if( usuario == null || libro == null || calificacion == null ) return false;
-
-        if (!springDataUserRepository.existsById(usuario) || !springDataBookRepository.existsById(libro)) {
-            return false;
-        }
-
-        UserEntity userEntityId = UserEntity.builder()
-                .id(usuario)
-                .build();
-
-        BookEntity bookEntityId = BookEntity.builder()
-                .id(libro)
-                .build();
-
-        CalificacionEntity entity = CalificacionEntity.builder()
-                .calificacion(calificacion)
-                .user(userEntityId)
-                .book(bookEntityId)
-                .build();
-
-        CalificacionEntity calificacionEntity = springDataCalificacionLibroRepository.save(entity);
-        return calificacionEntity.getId() != null;
+    public Optional<User> getUserByIdUseCase(Long id) {
+        return springDataUserRepository.findById(id)
+                .flatMap(mapperUser::toDomain);
     }
+
+
 }

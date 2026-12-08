@@ -1,7 +1,7 @@
 package com.Libreria.Libreria.aplication.service;
 
-import com.Libreria.Libreria.aplication.port.in.CalificarLibroUseCase;
 import com.Libreria.Libreria.aplication.port.in.CreateUserUseCase;
+import com.Libreria.Libreria.aplication.port.in.GetUserByIdUseCase;
 import com.Libreria.Libreria.aplication.port.in.ListUserUseCase;
 import com.Libreria.Libreria.aplication.port.out.UserRepositoryPort;
 import com.Libreria.Libreria.domain.model.User;
@@ -9,10 +9,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class UserService implements CreateUserUseCase, ListUserUseCase , CalificarLibroUseCase {
+public class UserService implements CreateUserUseCase, ListUserUseCase, GetUserByIdUseCase {
     private final UserRepositoryPort userRepositoryPort;
 
     @Override
@@ -25,8 +26,9 @@ public class UserService implements CreateUserUseCase, ListUserUseCase , Calific
         return userRepositoryPort.listUsers();
     }
 
+
     @Override
-    public Boolean calificarLibro(Long usuario, Long libro , Integer calificacion) {
-        return userRepositoryPort.calificarLibro(usuario, libro , calificacion);
+    public Optional<User> getUserByIdUseCase(Long userId) {
+        return userRepositoryPort.getUserByIdUseCase(userId);
     }
 }

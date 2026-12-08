@@ -6,7 +6,7 @@ import lombok.*;
 import java.util.List;
 
 @Entity
-@Table ( name = "libro" )
+@Table ( name = "book" )
 @Builder
 @Getter
 @Setter 

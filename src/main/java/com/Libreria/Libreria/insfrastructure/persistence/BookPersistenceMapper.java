@@ -10,6 +10,7 @@ public class BookPersistenceMapper {
 
     public Optional<Book> toDomain(BookEntity bookEntity ) {
         if (bookEntity == null) return Optional.empty();
+
         return Optional.of(
                 Book.builder()
                         .id(bookEntity.getId())

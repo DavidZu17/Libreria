@@ -38,4 +38,11 @@ public class JpaBookRepositoryAdapter implements BookRepositoryPort  {
                 .toList();
     }
 
+    @Override
+    public Optional<Book> getBookById(Long id) {
+        return springDataBookRepository.findById(id)
+                .flatMap(mapperBook::toDomain);
+    }
+
+
 }

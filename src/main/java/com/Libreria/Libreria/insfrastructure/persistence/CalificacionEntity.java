@@ -9,7 +9,7 @@ import lombok.*;
 import java.util.List;
 
 @Entity
-@Table( name = "calificacion",  uniqueConstraints = { @UniqueConstraint(columnNames = {"id_usuario","id_libro"})})
+@Table( name = "calification",  uniqueConstraints = { @UniqueConstraint(columnNames = {"id_usuario","id_libro"})})
 @Builder
 @Getter
 @Setter
