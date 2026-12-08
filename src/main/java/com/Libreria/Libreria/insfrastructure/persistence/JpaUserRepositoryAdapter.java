@@ -40,7 +40,7 @@ public class JpaUserRepositoryAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public Optional<User> getUserByIdUseCase(Long id) {
+    public Optional<User> getUserById(Long id) {
         return springDataUserRepository.findById(id)
                 .flatMap(mapperUser::toDomain);
     }

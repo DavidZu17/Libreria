@@ -29,6 +29,6 @@ public class UserService implements CreateUserUseCase, ListUserUseCase, GetUserB
 
     @Override
     public Optional<User> getUserByIdUseCase(Long userId) {
-        return userRepositoryPort.getUserByIdUseCase(userId);
+        return userRepositoryPort.getUserById(userId);
     }
 }
