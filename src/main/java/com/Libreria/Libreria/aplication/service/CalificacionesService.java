@@ -6,7 +6,9 @@ import com.Libreria.Libreria.aplication.port.in.GetBookByIdUseCase;
 import com.Libreria.Libreria.aplication.port.in.GetUserByIdUseCase;
 import com.Libreria.Libreria.aplication.port.out.CalificacionesRepositoryPort;
 import com.Libreria.Libreria.domain.model.Book;
+import com.Libreria.Libreria.domain.model.Calificacion;
 import com.Libreria.Libreria.domain.model.User;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +22,7 @@ public class CalificacionesService implements CalificationBookUseCase {
     private final GetBookByIdUseCase  getBookByIdUseCase;
     private final GetUserByIdUseCase   getUserByIdUseCase;
 
+
     @Override
     public Boolean calificarLibro(Long usuario, Long libro , Integer calificacion) {
 
@@ -28,6 +31,22 @@ public class CalificacionesService implements CalificationBookUseCase {
 
         if(libroBuscado.isEmpty() || usuarioBuscado.isEmpty() ) return false;
 
-        return calificacionesRepositoryPort.calificarLibro(usuario, libro , calificacion);
+        Optional<Calificacion> encontrado = calificacionesRepositoryPort.findByUser_IdAndBook_Id(usuario, libro);
+
+        if(encontrado.isEmpty()){
+            Calificacion calificacionGuardada = calificacionesRepositoryPort.SaveCalificacionLibro( null ,usuario, libro , calificacion)
+                    .orElseThrow(() -> new RuntimeException("Calificación no guardada"));
+
+            return  calificacionGuardada.getId() != null;        }
+        else{
+            Calificacion existente = encontrado.get();
+            Calificacion calificacionGuardada =
+                    calificacionesRepositoryPort.SaveCalificacionLibro
+                                    (existente.getId(), existente.getUsuarioId(),existente.getBookId(),calificacion)
+                    .orElseThrow(() -> new RuntimeException("Calificación no guardada"));;
+            return calificacionGuardada.getId() != null;
+        }
+
+
     }
 }

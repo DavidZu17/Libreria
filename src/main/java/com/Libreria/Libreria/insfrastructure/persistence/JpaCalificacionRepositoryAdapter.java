@@ -4,6 +4,7 @@ package com.Libreria.Libreria.insfrastructure.persistence;
 import com.Libreria.Libreria.aplication.port.out.BookRepositoryPort;
 import com.Libreria.Libreria.aplication.port.out.CalificacionesRepositoryPort;
 import com.Libreria.Libreria.domain.model.Book;
+import com.Libreria.Libreria.domain.model.Calificacion;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -14,10 +15,12 @@ import java.util.Optional;
 public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositoryPort {
 
     private final SpringDataCalificacionLibroRepository springDataCalificacionLibroRepository;
+    private final CalificacionPersistenceMapper  calificacionPersistenceMapper;
 
 
     @Override
-    public Boolean calificarLibro(Long usuario, Long libro , Integer calificacion) {
+    public Optional<Calificacion> SaveCalificacionLibro(Long idCalificacion, Long usuario, Long libro , Integer calificacion) {
+
 
         UserEntity userEntityId = UserEntity.builder()
                 .id(usuario)
@@ -27,24 +30,24 @@ public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositor
                 .id(libro)
                 .build();
 
-        CalificacionEntity entity = springDataCalificacionLibroRepository
-                .findByUser_IdAndBook_Id(usuario, libro)
-                .map(existente -> {
-                    existente.setCalificacion(calificacion);
-                    return existente;
-                })
-                .orElseGet(() -> {
-                    return CalificacionEntity.builder()
-                            .calificacion(calificacion)
-                            .user(userEntityId)
-                            .book(bookEntityId)
-                            .build();
-                });
-        CalificacionEntity calificacionEntity = springDataCalificacionLibroRepository.save(entity);
-        return calificacionEntity.getId() != null;
+        CalificacionEntity entity = CalificacionEntity.builder()
+                .id(idCalificacion)
+                .calificacion(calificacion)
+                .user(userEntityId)
+                .book(bookEntityId)
+                .build();
+
+        CalificacionEntity calificacionGuardada =springDataCalificacionLibroRepository.save(entity);
+
+        return calificacionPersistenceMapper.toDomain(calificacionGuardada);
     }
 
-
+    @Override
+    public Optional<Calificacion> findByUser_IdAndBook_Id(Long usuarioId, Long libroId) {
+        return  springDataCalificacionLibroRepository
+                .findByUser_IdAndBook_Id(usuarioId, libroId)
+                .flatMap(calificacionPersistenceMapper::toDomain);
+    }
 
 
 }

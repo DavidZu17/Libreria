@@ -53,7 +53,7 @@
 
 
         @PostMapping("/calificar")
-        public ResponseEntity<CalificarResponse>  calificarUser(@Valid @RequestBody CalificarRequest calificarRequest) {
+        public ResponseEntity<CalificarResponse> calificarLibro(@Valid @RequestBody CalificarRequest calificarRequest) {
            Boolean registroCalificacion =  calificationBookUseCase.calificarLibro( calificarRequest.getIdUsuario(),calificarRequest.getIdBook(), calificarRequest.getCalificacion());
 
            if (!registroCalificacion)
