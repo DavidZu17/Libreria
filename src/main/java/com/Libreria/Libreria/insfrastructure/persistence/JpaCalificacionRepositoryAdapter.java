@@ -43,7 +43,7 @@ public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositor
     }
 
     @Override
-    public Optional<Calificacion> findByUser_IdAndBook_Id(Long usuarioId, Long libroId) {
+    public Optional<Calificacion> findByUserIdAndBookId(Long usuarioId, Long libroId) {
         return  springDataCalificacionLibroRepository
                 .findByUser_IdAndBook_Id(usuarioId, libroId)
                 .flatMap(calificacionPersistenceMapper::toDomain);

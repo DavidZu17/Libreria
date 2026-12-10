@@ -12,13 +12,6 @@ public class CalificacionPersistenceMapper {
         if (entity == null) {
             return Optional.empty();
         }
-        if (entity.getUser() == null || entity.getUser().getId() == null) {
-            throw new IllegalArgumentException("La calificación debe tener un usuario válido");
-        }
-        if (entity.getBook() == null || entity.getBook().getId() == null) {
-            throw new IllegalArgumentException("La calificación debe tener un libro válido");
-        }
-
         return Optional.of(
                 Calificacion.builder()
                         .id(entity.getId())
@@ -32,12 +25,6 @@ public class CalificacionPersistenceMapper {
     public Optional<CalificacionEntity> toEntity(Calificacion domain) {
         if (domain == null) {
             return Optional.empty();
-        }
-        if (domain.getUsuarioId() == null) {
-            throw new IllegalArgumentException("La calificación debe tener un userId válido");
-        }
-        if (domain.getBookId() == null) {
-            throw new IllegalArgumentException("La calificación debe tener un bookId válido");
         }
 
         UserEntity userEntity = UserEntity.builder()

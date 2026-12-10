@@ -23,13 +23,13 @@ public class CalificacionEntity {
     @Min(1)@Max(5)
     private Integer calificacion;
 
-    @ManyToOne(fetch = FetchType.LAZY  )
-    @JoinColumn( name = "id_usuario")
+    @ManyToOne(fetch = FetchType.LAZY , optional = false )
+    @JoinColumn( name = "id_usuario" , nullable = false)
     private UserEntity user;
 
 
-    @ManyToOne(fetch = FetchType.LAZY )
-    @JoinColumn( name = "id_libro")
+    @ManyToOne(fetch = FetchType.LAZY , optional = false )
+    @JoinColumn( name = "id_libro" , nullable = false)
     private BookEntity  book;
 
 }

@@ -31,7 +31,7 @@ public class CalificacionesService implements CalificationBookUseCase {
 
         if(libroBuscado.isEmpty() || usuarioBuscado.isEmpty() ) return false;
 
-        Optional<Calificacion> encontrado = calificacionesRepositoryPort.findByUser_IdAndBook_Id(usuario, libro);
+        Optional<Calificacion> encontrado = calificacionesRepositoryPort.findByUserIdAndBookId(usuario, libro);
 
         if(encontrado.isEmpty()){
             Calificacion calificacionGuardada = calificacionesRepositoryPort.SaveCalificacionLibro( null ,usuario, libro , calificacion)
