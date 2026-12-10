@@ -34,16 +34,20 @@ public class CalificacionesService implements CalificationBookUseCase {
         Optional<Calificacion> encontrado = calificacionesRepositoryPort.findByUserIdAndBookId(usuario, libro);
 
         if(encontrado.isEmpty()){
-            Calificacion calificacionGuardada = calificacionesRepositoryPort.SaveCalificacionLibro( null ,usuario, libro , calificacion)
-                    .orElseThrow(() -> new RuntimeException("Calificación no guardada"));
+            Calificacion calificacionAGuardar = Calificacion.builder()
+                    .id(null)
+                    .usuarioId(usuario)
+                    .bookId(libro)
+                    .calificacion(calificacion)
+                    .build();
+            Calificacion calificacionGuardada = calificacionesRepositoryPort.SaveCalificacionLibro( calificacionAGuardar);
 
             return  calificacionGuardada.getId() != null;        }
         else{
             Calificacion existente = encontrado.get();
             Calificacion calificacionGuardada =
                     calificacionesRepositoryPort.SaveCalificacionLibro
-                                    (existente.getId(), existente.getUsuarioId(),existente.getBookId(),calificacion)
-                    .orElseThrow(() -> new RuntimeException("Calificación no guardada"));;
+                                    (existente);
             return calificacionGuardada.getId() != null;
         }
 

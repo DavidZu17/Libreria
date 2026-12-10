@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface CalificacionesRepositoryPort {
 
-    Optional<Calificacion> SaveCalificacionLibro(Long idCalificacion , Long usuario, Long libro, Integer calificacion);
+    Calificacion SaveCalificacionLibro(Calificacion calificacion);
     Optional<Calificacion> findByUserIdAndBookId(Long usuarioId, Long libroId);
 
 }

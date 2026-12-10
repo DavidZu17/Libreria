@@ -19,27 +19,28 @@ public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositor
 
 
     @Override
-    public Optional<Calificacion> SaveCalificacionLibro(Long idCalificacion, Long usuario, Long libro , Integer calificacion) {
+    public Calificacion SaveCalificacionLibro( Calificacion calificacion) {
 
 
         UserEntity userEntityId = UserEntity.builder()
-                .id(usuario)
+                .id(calificacion.getUsuarioId())
                 .build();
 
         BookEntity bookEntityId = BookEntity.builder()
-                .id(libro)
+                .id(calificacion.getBookId())
                 .build();
 
         CalificacionEntity entity = CalificacionEntity.builder()
-                .id(idCalificacion)
-                .calificacion(calificacion)
+                .id(calificacion.getId())
+                .calificacion(calificacion.getCalificacion())
                 .user(userEntityId)
                 .book(bookEntityId)
                 .build();
 
         CalificacionEntity calificacionGuardada =springDataCalificacionLibroRepository.save(entity);
 
-        return calificacionPersistenceMapper.toDomain(calificacionGuardada);
+        return calificacionPersistenceMapper.toDomain(calificacionGuardada)
+                .orElseThrow(() -> new IllegalStateException("No se pudo mapear calificacionGuardada después de guardar"));
     }
 
     @Override
