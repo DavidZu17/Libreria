@@ -8,6 +8,7 @@ import lombok.*;
 @Builder
 @EqualsAndHashCode( onlyExplicitlyIncluded = true )
 public class Book {
+
     @EqualsAndHashCode.Include
     private Long id;
     private String nombre;

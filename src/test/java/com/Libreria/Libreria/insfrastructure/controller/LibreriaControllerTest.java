@@ -31,7 +31,7 @@ class LibreriaControllerTest {
     private ListBookUseCase listBookUseCase;
 
     @InjectMocks
-    private LibreriaController controller;
+    private BookController controller;
 
     private Book book;
     private BookRequest request;

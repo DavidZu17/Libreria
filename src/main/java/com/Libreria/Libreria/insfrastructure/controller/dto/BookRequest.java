@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Getter @Setter
-
 public class BookRequest {
 
     @NotBlank(message = "El nombre es obligatorio")

@@ -1,17 +1,15 @@
 package com.Libreria.Libreria.insfrastructure.persistence;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
-import jakarta.persistence.Id;
+
+import java.util.List;
 
 @Entity
 @Table ( name = "books" )
 @Builder
 @Getter
-@Setter
+@Setter 
 @NoArgsConstructor
 @AllArgsConstructor
 public class BookEntity {
@@ -24,5 +22,8 @@ public class BookEntity {
     private String autor;
     private String genero;
     private String descripcion;
+
+    @OneToMany( fetch = FetchType.LAZY , mappedBy = "book")
+    private List<CalificacionEntity> calificaciones;
 
 }
