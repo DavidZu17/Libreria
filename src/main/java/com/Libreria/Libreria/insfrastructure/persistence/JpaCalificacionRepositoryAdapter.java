@@ -21,21 +21,7 @@ public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositor
     @Override
     public Calificacion SaveCalificacionLibro( Calificacion calificacion) {
 
-
-        UserEntity userEntityId = UserEntity.builder()
-                .id(calificacion.getUsuarioId())
-                .build();
-
-        BookEntity bookEntityId = BookEntity.builder()
-                .id(calificacion.getBookId())
-                .build();
-
-        CalificacionEntity entity = CalificacionEntity.builder()
-                .id(calificacion.getId())
-                .calificacion(calificacion.getCalificacion())
-                .user(userEntityId)
-                .book(bookEntityId)
-                .build();
+        CalificacionEntity entity = calificacionPersistenceMapper.toEntity(calificacion).get();
 
         CalificacionEntity calificacionGuardada =springDataCalificacionLibroRepository.save(entity);
 

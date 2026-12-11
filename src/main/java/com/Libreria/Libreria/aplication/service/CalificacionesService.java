@@ -35,16 +35,16 @@ public class CalificacionesService implements CalificationBookUseCase {
 
         if(encontrado.isEmpty()){
             Calificacion calificacionAGuardar = Calificacion.builder()
-                    .id(null)
                     .usuarioId(usuario)
                     .bookId(libro)
                     .calificacion(calificacion)
                     .build();
-            Calificacion calificacionGuardada = calificacionesRepositoryPort.SaveCalificacionLibro( calificacionAGuardar);
+            Calificacion calificacionGuardada = calificacionesRepositoryPort.SaveCalificacionLibro( calificacionAGuardar );
 
             return  calificacionGuardada.getId() != null;        }
         else{
             Calificacion existente = encontrado.get();
+            existente.setCalificacion(calificacion);
             Calificacion calificacionGuardada =
                     calificacionesRepositoryPort.SaveCalificacionLibro
                                     (existente);
