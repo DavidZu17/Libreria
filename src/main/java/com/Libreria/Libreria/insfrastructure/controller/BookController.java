@@ -2,6 +2,7 @@
 
     import com.Libreria.Libreria.aplication.port.in.*;
     import com.Libreria.Libreria.domain.model.Book;
+    import com.Libreria.Libreria.domain.model.BookTopPromedio;
     import com.Libreria.Libreria.insfrastructure.controller.dto.*;
     import jakarta.validation.Valid;
     import lombok.RequiredArgsConstructor;
@@ -21,6 +22,7 @@
         private final CreateBookUseCase createBookUseCase;
         private final ListBookUseCase listBookUseCase;
         private final CalificationBookUseCase calificationBookUseCase;
+        private final FindTop5BooksUseCase findTop5BooksUseCase;
 
 
         @PostMapping
@@ -49,9 +51,6 @@
         }
 
 
-
-
-
         @PostMapping("/calificar")
         public ResponseEntity<CalificarResponse> calificarLibro(@Valid @RequestBody CalificarRequest calificarRequest) {
            Boolean registroCalificacion =  calificationBookUseCase.calificarLibro( calificarRequest.getIdUsuario(),calificarRequest.getIdBook(), calificarRequest.getCalificacion());
@@ -60,6 +59,25 @@
                return ResponseEntity.badRequest().body(CalificarResponse.builder().mensajeCalificacion("No Se pudo hacer el registro de la calificacion al libro").build());
 
             return ResponseEntity.status(HttpStatus.CREATED).body(CalificarResponse.builder().mensajeCalificacion("Se registro correctamente la calificacion").build());
+        }
+
+        @GetMapping("/top5libros")
+        public ResponseEntity<List<BookTopPromedioResponse>> top5Books(
+                @RequestParam(required = false) String genre) {
+
+            List<BookTopPromedio> topLibros;
+
+            if (genre != null && !genre.isBlank()) {
+                topLibros = findTop5BooksUseCase.findTop5BooksByGenre(genre.trim());
+            } else {
+                topLibros = findTop5BooksUseCase.findTop5Books();
+            }
+
+            List<BookTopPromedioResponse> listaResponse = topLibros.stream()
+                    .map(BookTopPromedioResponse::from)
+                    .toList();
+
+            return ResponseEntity.status(HttpStatus.OK).body(listaResponse);
         }
 
     }

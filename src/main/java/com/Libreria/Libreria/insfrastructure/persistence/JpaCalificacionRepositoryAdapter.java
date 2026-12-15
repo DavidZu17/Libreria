@@ -1,21 +1,23 @@
 package com.Libreria.Libreria.insfrastructure.persistence;
 
 
-import com.Libreria.Libreria.aplication.port.out.BookRepositoryPort;
+import com.Libreria.Libreria.aplication.port.out.BookTopPromedioRepositoryPort;
 import com.Libreria.Libreria.aplication.port.out.CalificacionesRepositoryPort;
-import com.Libreria.Libreria.domain.model.Book;
+import com.Libreria.Libreria.domain.model.BookTopPromedio;
 import com.Libreria.Libreria.domain.model.Calificacion;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositoryPort {
+public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositoryPort , BookTopPromedioRepositoryPort {
 
     private final SpringDataCalificacionLibroRepository springDataCalificacionLibroRepository;
     private final CalificacionPersistenceMapper  calificacionPersistenceMapper;
+    private final BookTopPromedioPersistenceMapper bookTopPromedioPersistenceMapper;
 
 
     @Override
@@ -36,5 +38,17 @@ public class JpaCalificacionRepositoryAdapter implements CalificacionesRepositor
                 .flatMap(calificacionPersistenceMapper::toDomain);
     }
 
+    @Override
+    public List<BookTopPromedio> findTop5Books() {
+        return springDataCalificacionLibroRepository.findTop5Books().stream()
+                .flatMap(projection -> bookTopPromedioPersistenceMapper.toDomain(projection).stream())
+                .toList();
+    }
 
+    @Override
+    public List<BookTopPromedio> findTop5BooksByGenre(String genre) {
+        return springDataCalificacionLibroRepository.findTop5BooksByGenero(genre).stream()
+                .flatMap(projection -> bookTopPromedioPersistenceMapper.toDomain(projection).stream())
+                .toList();
+    }
 }
